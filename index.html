@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>İyilik Hali Ekosistemi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              dark: {
+                bg: '#05050A',
+                card: 'rgba(255, 255, 255, 0.03)',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+        "react": "https://esm.sh/react@^19.2.3",
+        "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+        "react/": "https://esm.sh/react@^19.2.3/"
+      }
+    }
+    </script>
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        overflow-x: hidden;
+        transition: background-color 0.5s ease, color 0.5s ease;
+      }
+      
+      /* Default Backgrounds managed by Body to support Nature Mode Image */
+      body.light-theme { background-color: #f8fafc; color: #0f172a; }
+      body.dark-theme { background-color: #05050A; color: #ffffff; }
+      
+      /* --- NATURE THEME STYLES --- */
+      body.nature-theme {
+        background-color: #0f2318; /* Fallback */
+        background-image: linear-gradient(rgba(10, 30, 20, 0.85), rgba(5, 20, 15, 0.95)), url('https://images.unsplash.com/photo-1470058869958-2a77ade41c02?q=80&w=2070&auto=format&fit=crop');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        color: #f0fdf4;
+      }
+
+      /* Nature Typography Override */
+      .nature-theme h1, .nature-theme h2, .nature-theme h3 {
+        font-family: 'Playfair Display', serif;
+        letter-spacing: -0.02em;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 10px;
+      }
+      .dark-theme ::-webkit-scrollbar-thumb {
+        background: #333340;
+      }
+      .nature-theme ::-webkit-scrollbar-thumb {
+        background: #1e3a2f;
+        border: 1px solid rgba(255,255,255,0.1);
+      }
+
+      /* Scroll Reveal Animation Classes */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Gradient Text */
+      .gradient-text {
+        background: linear-gradient(135deg, #c084fc 0%, #a855f7 50%, #ec4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .dark .gradient-text {
+        text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+      }
+      
+      /* Nature Specific Gradient */
+      .nature-theme .gradient-text {
+        background: linear-gradient(135deg, #ffffff 0%, #86efac 50%, #4ade80 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 30px rgba(74, 222, 128, 0.3);
+      }
+      
+      /* Glassmorphism - Light Mode Default */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+      }
+      
+      .glass-card:hover {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        box-shadow: 0 10px 40px -10px rgba(168, 85, 247, 0.15);
+      }
+
+      /* Glassmorphism - Dark Mode Overrides */
+      .dark .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+
+      .dark .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      .dark .glass-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+      }
+      
+      /* Glassmorphism - Nature Mode Overrides */
+      .nature-theme .glass-panel {
+        background: rgba(10, 40, 30, 0.4);
+        border: 1px solid rgba(134, 239, 172, 0.15);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      }
+
+      .nature-theme .glass-card {
+        background: rgba(20, 50, 40, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(16px);
+      }
+
+      .nature-theme .glass-card:hover {
+        background: rgba(30, 60, 50, 0.5);
+        border: 1px solid rgba(134, 239, 172, 0.4);
+        box-shadow: 0 0 30px rgba(74, 222, 128, 0.15);
+      }
+
+      .glow-blob {
+        position: absolute;
+        filter: blur(80px);
+        opacity: 0.4;
+        z-index: -1;
+        transition: opacity 0.5s ease;
+      }
+      
+      html:not(.dark) .glow-blob {
+        opacity: 0.15; 
+        filter: blur(100px);
+      }
+      
+      /* Hide regular glow blobs in nature mode to let background shine */
+      .nature-theme .glow-blob {
+        opacity: 0.1;
+        mix-blend-mode: overlay;
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased selection:bg-purple-500 selection:text-white">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
